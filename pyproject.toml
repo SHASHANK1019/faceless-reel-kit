@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faceless-reel-kit"
+version = "0.1.0"
+description = "Assemble and QC faceless short vertical videos: narration + images + big keyword typography, with narration-visual sync checks."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Shashank Kanaujia" }]
+keywords = ["video", "ffmpeg", "reels", "shorts", "faceless", "typography", "whisper"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = []
+
+[project.optional-dependencies]
+sync = ["faster-whisper>=1.0", "numpy"]
+dev = ["pytest"]
+
+[project.scripts]
+faceless-reel-kit = "faceless_reel_kit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/SHASHANK1019/faceless-reel-kit"
+Issues = "https://github.com/SHASHANK1019/faceless-reel-kit/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
